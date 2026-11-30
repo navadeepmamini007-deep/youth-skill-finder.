@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block title %}Personalized Learning Path | Youth Skill Development and Internship Finder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- PAGE TOP BAR -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge badge-module1">
+                    <i class="bi bi-mortarboard-fill"></i> Module 1: Learning Path
+                </span>
+                <span class="text-muted small">Prioritized Syllabus</span>
+            </div>
+            <h1 class="h2 fw-bold mb-1" style="color: var(--navy-900);">Personalized Technical Learning Path</h1>
+            <p class="text-slate-600 small mb-0">
+                Rule-driven recommendation roadmap tailored for 
+                <strong class="text-navy-dark">{{ student.name }}</strong> ({{ student.branch }}, {{ student.semester }}th Sem, CGPA {{ student.cgpa }})
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+            <button class="btn btn-outline-secondary btn-sm rounded-3 d-inline-flex align-items-center gap-1" id="printPathBtn">
+                <i class="bi bi-printer"></i> Print / Save PDF
+            </button>
+            <a href="{{ url_for('profile') }}" class="btn btn-navy-primary btn-sm rounded-3 d-inline-flex align-items-center gap-1">
+                <i class="bi bi-pencil"></i> Adjust Profile
+            </a>
+            <a href="{{ url_for('internships') }}" class="btn btn-blue-accent btn-sm rounded-3 d-inline-flex align-items-center gap-1">
+                <i class="bi bi-briefcase"></i> View Internships
+            </a>
+        </div>
+    </div>
+
+    <!-- PROMINENT GUIDANCE DISCLAIMER -->
+    <div class="disclaimer-banner">
+        <i class="bi bi-info-circle-fill fs-5 text-warning"></i>
+        <div>
+            <strong>Important Notice:</strong> Expected salary packages are learning-guidance inputs, not guaranteed salary outcomes. The curriculum below outlines the technical rigor and depth needed to clear competitive recruitment assessments for this compensation bracket.
+        </div>
+    </div>
+
+    <!-- STUDENT PROFILE SNAPSHOT & READINESS TRACKER -->
+    <div class="custom-card p-3 mb-4 bg-white">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3 col-6">
+                <span class="text-muted small d-block">Target Compensation Tier</span>
+                <span class="badge bg-primary px-3 py-2 fs-6 rounded-pill">
+                    <i class="bi bi-bullseye me-1"></i> {{ path_data.package_tier }}
+                </span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="text-muted small d-block">Programming Level</span>
+                <strong class="text-navy-dark">{{ student.programming_level }}</strong>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="text-muted small d-block">Languages Known</span>
+                <span class="small fw-semibold text-secondary">
+                    {% if student.known_languages %}{{ student.known_languages|join(', ') }}{% else %}None specified{% endif %}
+                </span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="text-muted small d-block">Acquired Skills</span>
+                <span class="small fw-semibold text-secondary">
+                    {% if student.known_skills %}{{ student.known_skills|length }} skills acknowledged{% else %}Starting baseline{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- Dynamic Topic Completion Progress Bar -->
+        <div class="mt-3 pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center small mb-1">
+                <span class="fw-semibold text-navy-dark">
+                    <i class="bi bi-check2-all text-success me-1"></i> Learning Path Progress
+                </span>
+                <span id="learningProgressText" class="text-muted small">0 of {{ path_data.recommendations|length }} Topics Completed (0%)</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+                <div id="learningProgressFill" class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE RECRUITMENT INSIGHTS ALERT -->
+    {% if path_data.profile_insights %}
+    <div class="alert alert-primary bg-primary-subtle border-primary-subtle rounded-3 p-3 mb-4">
+        <h6 class="fw-bold text-navy-dark mb-2">
+            <i class="bi bi-lightbulb-fill text-warning me-2"></i>Profile Insights &amp; Placement Strategy:
+        </h6>
+        <ul class="mb-0 small text-secondary d-flex flex-column gap-1">
+            {% for insight in path_data.profile_insights %}
+                <li>{{ insight }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- PHASE FILTER TABS -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-navy-primary btn-sm phase-filter-btn active" data-phase="all">
+                All Priorities ({{ path_data.recommendations|length }})
+            </button>
+            <button class="btn btn-outline-secondary btn-sm phase-filter-btn" data-phase="Phase 1: Foundations">
+                Phase 1: Foundations
+            </button>
+            <button class="btn btn-outline-secondary btn-sm phase-filter-btn" data-phase="Phase 2: Core Mastery">
+                Phase 2: Core Mastery
+            </button>
+            <button class="btn btn-outline-secondary btn-sm phase-filter-btn" data-phase="Phase 3: Applied Projects & Placement Prep">
+                Phase 3: Projects &amp; Placement
+            </button>
+        </div>
+        <div class="text-muted small">
+            Ordered by suggested learning priority: 1 &rarr; {{ path_data.recommendations|length }}
+        </div>
+    </div>
+
+    <!-- RECOMMENDATION CARDS LIST -->
+    <div class="recommendations-container">
+        {% for item in path_data.recommendations %}
+        <div class="rec-card" data-phase="{{ item.phase }}">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="priority-badge" title="Learning Priority #{{ item.priority }}">
+                        {{ item.priority }}
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="phase-pill">{{ item.phase }}</span>
+                            <span class="duration-pill">
+                                <i class="bi bi-clock-history"></i> {{ item.duration }}
+                            </span>
+                        </div>
+                        <h3 class="h5 fw-bold mt-1 mb-0 rec-title" style="color: var(--navy-900);">{{ item.skill_name }}</h3>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Topic Completion Checkbox -->
+                    <div class="form-check form-check-inline m-0 p-0 d-flex align-items-center gap-1">
+                        <input class="form-check-input topic-complete-checkbox" 
+                               type="checkbox" 
+                               id="topicCheck_{{ loop.index }}" 
+                               data-key="{{ item.resource_key }}">
+                        <label class="form-check-label small text-muted" for="topicCheck_{{ loop.index }}" style="cursor: pointer;">
+                            Mark Completed
+                        </label>
+                    </div>
+                    <span class="badge bg-light text-secondary border px-2 py-1 small">
+                        Curated: {{ item.provider }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Course / Topic Name & Explanation -->
+            <div class="mt-3">
+                <h4 class="h6 fw-bold text-primary mb-1">
+                    <i class="bi bi-book-half me-1"></i> Focus Course: {{ item.course_name }}
+                </h4>
+                <p class="text-slate-600 small mb-2" style="line-height: 1.5;">
+                    {{ item.summary }}
+                </p>
+
+                <!-- Why this skill is relevant -->
+                <div class="why-relevant-box">
+                    <strong class="d-block mb-1 text-navy-900">
+                        <i class="bi bi-check2-circle text-primary me-1"></i> Why this is critical for your profile:
+                    </strong>
+                    <span>{{ item.why_relevant }}</span>
+                </div>
+            </div>
+
+            <!-- Learning Resources Actions -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top mt-3">
+                <!-- Direct Genuine YouTube Learning Link -->
+                <a href="{{ item.youtube_url }}" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-youtube" 
+                   title="Watch authentic educational playlist on YouTube">
+                    <i class="bi bi-youtube text-danger fs-5"></i>
+                    <span>Watch on YouTube</span>
+                    <i class="bi bi-box-arrow-up-right small ms-1" style="font-size: 0.72rem;"></i>
+                </a>
+
+                <!-- Alternative Official / NPTEL / SWAYAM Resource -->
+                {% if item.alt_resource_name and item.alt_resource_url %}
+                <a href="{{ item.alt_resource_url }}" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-alt-resource" 
+                   title="Explore certified government learning resource">
+                    <i class="bi bi-mortarboard-fill text-primary"></i>
+                    <span>{{ item.alt_resource_name }}</span>
+                    <i class="bi bi-box-arrow-up-right small ms-1" style="font-size: 0.7rem;"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- CAREER KIT & MATCHING INTERNSHIPS BANNER -->
+    <div class="p-4 rounded-3 text-center my-4" style="background: var(--blue-50); border: 1px solid var(--blue-100);">
+        <h4 class="h5 fw-bold mb-2" style="color: var(--navy-900);">Ready to Put Your Skills to the Test?</h4>
+        <p class="text-slate-600 small mx-auto mb-3" style="max-width: 600px;">
+            Apply these competencies directly to active tech and government internships across AICTE, NITI Aayog, and top companies.
+        </p>
+        <a href="{{ url_for('internships') }}" class="btn-blue-accent text-decoration-none">
+            <i class="bi bi-briefcase-fill me-1"></i> Explore Internship Finder (Module 2)
+        </a>
+    </div>
+
+</div>
+{% endblock %}

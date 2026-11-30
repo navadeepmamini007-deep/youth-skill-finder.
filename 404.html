@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found | Youth Skill Development and Internship Finder{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center my-auto">
+    <div class="py-5">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-3">
+            Error 404
+        </span>
+        <h1 class="display-5 fw-bold mb-3" style="color: var(--navy-900);">Page Not Found</h1>
+        <p class="text-slate-600 mx-auto mb-4" style="max-width: 500px;">
+            The page you are looking for might have been moved, renamed, or is temporarily unavailable.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('dashboard') }}" class="btn-navy-primary text-decoration-none">
+                <i class="bi bi-speedometer2"></i> Return to Dashboard
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary px-3 py-2 rounded-3 text-decoration-none">
+                <i class="bi bi-house"></i> Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

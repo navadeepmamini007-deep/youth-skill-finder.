@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard | Youth Skill Development and Internship Finder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- BREADCRUMB / GREETING HEADER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+                    <i class="bi bi-speedometer2 me-1"></i> Student Control Center
+                </span>
+                <span class="text-muted small">Updated Live</span>
+            </div>
+            <h1 class="h3 fw-bold mb-0" style="color: var(--navy-900);">
+                Welcome back, {% if student %}{{ student.name }}{% else %}Student{% endif %}
+            </h1>
+            <p class="text-slate-600 small mb-0 mt-1">
+                Monitor your compensation target roadmap and apply directly to verified internship opportunities.
+            </p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex gap-2">
+            <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 rounded-3">
+                <i class="bi bi-pencil-square"></i> Edit Profile
+            </a>
+            <a href="{{ url_for('recommendations') }}" class="btn btn-navy-primary btn-sm rounded-3">
+                <i class="bi bi-journal-code"></i> View Full Learning Path
+            </a>
+        </div>
+    </div>
+
+    <!-- GUIDANCE DISCLAIMER -->
+    <div class="disclaimer-banner">
+        <i class="bi bi-info-circle-fill fs-5 text-warning"></i>
+        <div>
+            <strong>Guidance Disclaimer:</strong> Expected salary packages are learning-guidance inputs, not guaranteed salary outcomes. Recommendations serve as a structured technical roadmap to prepare you for campus and off-campus recruitment rounds.
+        </div>
+    </div>
+
+    {% if student %}
+    <!-- PLACEMENT READINESS & KPI CARDS ROW -->
+    <div class="row g-4 mb-4">
+        <!-- Placement Readiness Score Card -->
+        <div class="col-lg-4">
+            <div class="readiness-gauge-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-white text-dark px-3 py-1 fw-bold rounded-pill" style="font-size: 0.72rem; letter-spacing: 0.05em;">
+                            READINESS INDEX
+                        </span>
+                        <span class="text-info small fw-semibold">
+                            <i class="bi bi-shield-check"></i> Benchmark
+                        </span>
+                    </div>
+
+                    <div class="d-flex align-items-baseline gap-2 mb-2">
+                        <span class="readiness-score-number">
+                            {% set cgpa_val = student.cgpa|float %}
+                            {% if cgpa_val >= 8.5 %}88%
+                            {% elif cgpa_val >= 7.5 %}82%
+                            {% elif cgpa_val >= 6.5 %}74%
+                            {% else %}68%{% endif %}
+                        </span>
+                        <span class="text-white-50 small">Target: {{ student.target_package }}</span>
+                    </div>
+
+                    <p class="small text-slate-300 mb-3" style="line-height: 1.5;">
+                        Calibrated for <strong>{{ student.target_package }}</strong> hiring standards in <strong>{{ student.branch.split('(')[0] }}</strong>.
+                    </p>
+
+                    <div class="p-2 rounded-2 mb-2" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="d-flex justify-content-between text-white-50 small mb-1">
+                            <span>Academic Standing</span>
+                            <span class="text-white fw-bold">{{ student.cgpa }} / 10 CGPA</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-white-50 small">
+                            <span>Knowledge Level</span>
+                            <span class="text-info fw-bold">{{ student.programming_level }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-top border-secondary">
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-light w-100 fw-bold text-navy-dark d-flex align-items-center justify-content-center gap-2 btn-sm rounded-2">
+                        <span>Continue Roadmap</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Profile Overview -->
+        <div class="col-lg-8">
+            <div class="custom-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="org-avatar-circle" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                            {{ student.name[:2]|upper }}
+                        </div>
+                        <div>
+                            <h4 class="h5 fw-bold mb-1" style="color: var(--navy-900);">{{ student.name }}</h4>
+                            <p class="text-slate-500 small mb-0">
+                                <i class="bi bi-mortarboard text-primary me-1"></i> {{ student.branch }}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="badge bg-primary px-3 py-2 fs-6 rounded-pill">
+                        Target: {{ student.target_package }}
+                    </span>
+                </div>
+
+                <!-- Academic metrics grid -->
+                <div class="row g-2 py-3 my-2 border-top border-bottom bg-light rounded-3 text-center">
+                    <div class="col-sm-3 col-6 border-end">
+                        <span class="text-muted small d-block">Semester</span>
+                        <strong class="fs-6 text-navy-dark">{{ student.semester }}th Semester</strong>
+                    </div>
+                    <div class="col-sm-3 col-6 border-end">
+                        <span class="text-muted small d-block">Cumulative CGPA</span>
+                        <strong class="fs-6 text-navy-dark">{{ student.cgpa }} / 10</strong>
+                    </div>
+                    <div class="col-sm-3 col-6 border-end">
+                        <span class="text-muted small d-block">Programming Level</span>
+                        <strong class="fs-6 text-navy-dark">{{ student.programming_level }}</strong>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                        <span class="text-muted small d-block">Package Tier</span>
+                        <strong class="fs-6 text-primary">{{ student.target_package }}</strong>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <span class="text-muted small fw-semibold d-block mb-1">Languages Known:</span>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% if student.known_languages %}
+                                {% for lang in student.known_languages %}
+                                    <span class="badge bg-white text-dark border px-2 py-1 small">{{ lang }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-muted small fst-italic">None specified (Beginner)</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-muted small fw-semibold d-block mb-1">Acquired Technical Skills:</span>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% if student.known_skills %}
+                                {% for skill in student.known_skills %}
+                                    <span class="badge bg-white text-primary border border-primary-subtle px-2 py-1 small">{{ skill }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-muted small fst-italic">None specified (Starting baseline)</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Prompt if profile not yet created -->
+    <div class="alert alert-info p-4 rounded-3 shadow-sm mb-4">
+        <h4 class="alert-heading fw-bold">Welcome to Youth Skill Development and Internship Finder!</h4>
+        <p>To receive personalized skill and course recommendations calibrated to your target package, please configure your academic profile.</p>
+        <hr>
+        <a href="{{ url_for('profile') }}" class="btn btn-primary fw-semibold">
+            <i class="bi bi-pencil-square me-1"></i> Complete Academic Profile
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- TWO CORE MODULE CARDS ON DASHBOARD -->
+    <div class="row g-4 mb-4">
+        <!-- MODULE 1 SHORTCUT CARD -->
+        <div class="col-md-6">
+            <div class="custom-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="module-icon-wrapper icon-blue" style="width: 44px; height: 44px; font-size: 1.25rem;">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <div>
+                            <span class="badge badge-module1 mb-1">Module 1</span>
+                            <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Skill &amp; Course Finder</h4>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-slate-600 small mb-3">
+                    Prioritize which technical topics, algorithms, and system concepts to master for your target package without unnecessary courses.
+                </p>
+
+                {% if recommendation_data and recommendation_data.recommendations %}
+                <div class="mb-3">
+                    <span class="text-muted small fw-semibold d-block mb-2">Priority Focus Topics:</span>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+                        {% for rec in recommendation_data.recommendations[:3] %}
+                        <li class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                            <span class="badge bg-navy-900 text-white rounded-circle p-1" style="width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem;">{{ rec.priority }}</span>
+                            <span class="fw-semibold text-slate-800">{{ rec.skill_name }}</span>
+                            <span class="text-muted ms-auto small">{{ rec.duration }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="pt-3 border-top mt-auto d-flex gap-2">
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-navy-primary btn-sm flex-grow-1">
+                        View Detailed Learning Path
+                    </a>
+                    <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary btn-sm" title="Reconfigure Profile">
+                        <i class="bi bi-gear"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 2 SHORTCUT CARD -->
+        <div class="col-md-6">
+            <div class="custom-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="module-icon-wrapper icon-teal" style="width: 44px; height: 44px; font-size: 1.25rem;">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div>
+                            <span class="badge badge-module2 mb-1">Module 2</span>
+                            <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Internship Finder</h4>
+                        </div>
+                    </div>
+                    <span class="badge bg-light text-dark border px-2 py-1 small">
+                        {{ metrics.total }} Available
+                    </span>
+                </div>
+                <p class="text-slate-600 small mb-3">
+                    Explore active internship positions from verified private technology employers and official government schemes including AICTE, NITI Aayog, and NIC.
+                </p>
+
+                <div class="row g-2 mb-3 text-center">
+                    <div class="col-4">
+                        <div class="p-2 rounded-2 bg-light">
+                            <strong class="d-block text-navy-dark fs-6">{{ metrics.government }}</strong>
+                            <span class="text-muted" style="font-size: 0.72rem;">Government</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded-2 bg-light">
+                            <strong class="d-block text-navy-dark fs-6">{{ metrics.private }}</strong>
+                            <span class="text-muted" style="font-size: 0.72rem;">Private/Tech</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded-2 bg-light">
+                            <strong class="d-block text-navy-dark fs-6">{{ metrics.remote }}</strong>
+                            <span class="text-muted" style="font-size: 0.72rem;">Remote</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-top mt-auto d-flex gap-2">
+                    <a href="{{ url_for('internships') }}" class="btn btn-blue-accent btn-sm flex-grow-1">
+                        Search &amp; Filter Internships
+                    </a>
+                    <a href="{{ url_for('internships', org_type='Government') }}" class="btn btn-outline-success btn-sm">
+                        Govt Portals
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAREER KIT & ACCELERATOR SECTION (Section 4.G) -->
+    <div class="custom-card p-4 bg-white mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-1">
+                    Placement Accelerator Kit
+                </span>
+                <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Career Readiness Checklist &amp; Project Blueprint</h4>
+            </div>
+            <span class="text-muted small"><i class="bi bi-shield-check text-success"></i> ATS Verified</span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold small">
+                        <i class="bi bi-github"></i> Production GitHub Capstone
+                    </div>
+                    <p class="small text-slate-600 mb-0">
+                        Deploy an end-to-end full-stack or ML model with Docker containerization, README architectural diagram, and live demo link.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold small">
+                        <i class="bi bi-file-earmark-text"></i> ATS Resume Engineering
+                    </div>
+                    <p class="small text-slate-600 mb-0">
+                        Use the STAR bullet format (Situation, Task, Action, Result) with quantified metrics (e.g. "improved query throughput by 40%").
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold small">
+                        <i class="bi bi-people"></i> Mock Technical Rounds
+                    </div>
+                    <p class="small text-slate-600 mb-0">
+                        Practice verbalizing your thought process while coding data structures and explaining time/space complexity trade-offs out loud.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

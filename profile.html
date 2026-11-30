@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+
+{% block title %}Academic Details Form | Youth Skill Development and Internship Finder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-4">
+        <span class="badge badge-module1 mb-2">
+            <i class="bi bi-mortarboard-fill"></i> Module 1: Skill &amp; Course Finder
+        </span>
+        <h1 class="h2 fw-bold" style="color: var(--navy-900);">Configure Your Academic Profile</h1>
+        <p class="text-slate-600 mx-auto" style="max-width: 620px;">
+            Input your current academic standing and target compensation tier. Our rule-driven engine evaluates your knowledge gaps and generates a prioritized, non-redundant learning roadmap.
+        </p>
+    </div>
+
+    <!-- GUIDANCE DISCLAIMER -->
+    <div class="disclaimer-banner mx-auto" style="max-width: 860px;">
+        <i class="bi bi-info-circle-fill fs-5 text-warning"></i>
+        <div>
+            <strong>Guidance Disclaimer:</strong> Expected salary packages are learning-guidance inputs, not guaranteed salary outcomes. Recommendations serve as a structured technical syllabus to prepare you for campus and off-campus recruitment rounds.
+        </div>
+    </div>
+
+    <!-- FORM CONTAINER -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="form-card">
+                <form action="{{ url_for('profile') }}" method="POST" id="academicProfileForm">
+
+                    <!-- SECTION 1: PERSONAL & ACADEMIC STANDING -->
+                    <div class="mb-4 pb-4 border-bottom">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-navy-900 text-white rounded-circle p-1" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;">1</span>
+                            <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Student Information &amp; College Standing</h4>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Student Name -->
+                            <div class="col-md-12">
+                                <label for="nameInput" class="form-label-custom">
+                                    Student Full Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control form-control-custom {% if errors.get('name') %}is-invalid{% endif %}" 
+                                       id="nameInput" 
+                                       name="name" 
+                                       placeholder="e.g. Navadeep Kumar" 
+                                       value="{{ student.name if student else '' }}" 
+                                       required>
+                                {% if errors.get('name') %}
+                                    <div class="invalid-feedback">{{ errors['name'] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Academic Branch -->
+                            <div class="col-md-7">
+                                <label for="branchSelect" class="form-label-custom">
+                                    Academic Branch / Discipline <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-control-custom {% if errors.get('branch') %}is-invalid{% endif %}" 
+                                        id="branchSelect" 
+                                        name="branch" 
+                                        required>
+                                    <option value="" disabled {% if not student or not student.branch %}selected{% endif %}>Select your academic branch...</option>
+                                    {% for b in branches %}
+                                        <option value="{{ b }}" {% if student and student.branch == b %}selected{% endif %}>
+                                            {{ b }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                {% if errors.get('branch') %}
+                                    <div class="invalid-feedback">{{ errors['branch'] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Current Semester -->
+                            <div class="col-md-2 col-6">
+                                <label for="semesterSelect" class="form-label-custom">
+                                    Semester <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-control-custom {% if errors.get('semester') %}is-invalid{% endif %}" 
+                                        id="semesterSelect" 
+                                        name="semester" 
+                                        required>
+                                    {% for s in range(1, 9) %}
+                                        <option value="{{ s }}" {% if student and student.semester == s %}selected{% elif not student and s == 3 %}selected{% endif %}>
+                                            {{ s }}{% if s == 1 %}st{% elif s == 2 %}nd{% elif s == 3 %}rd{% else %}th{% endif %}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                {% if errors.get('semester') %}
+                                    <div class="invalid-feedback">{{ errors['semester'] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Cumulative CGPA -->
+                            <div class="col-md-3 col-6">
+                                <label for="cgpaInput" class="form-label-custom">
+                                    CGPA (0.0 - 10.0) <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" 
+                                       step="0.01" 
+                                       min="0.0" 
+                                       max="10.0" 
+                                       class="form-control form-control-custom {% if errors.get('cgpa') %}is-invalid{% endif %}" 
+                                       id="cgpaInput" 
+                                       name="cgpa" 
+                                       placeholder="e.g. 7.50" 
+                                       value="{{ student.cgpa if student else '7.50' }}" 
+                                       required>
+                                {% if errors.get('cgpa') %}
+                                    <div class="invalid-feedback">{{ errors['cgpa'] }}</div>
+                                {% endif %}
+                                <span class="form-text small text-muted">Scale of 10.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: CURRENT TECHNICAL BACKGROUND -->
+                    <div class="mb-4 pb-4 border-bottom">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-navy-900 text-white rounded-circle p-1" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;">2</span>
+                            <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Programming Background &amp; Current Knowledge</h4>
+                        </div>
+
+                        <!-- Knowledge Level -->
+                        <div class="mb-3">
+                            <label class="form-label-custom d-block mb-2">
+                                Current Overall Programming Knowledge Level <span class="text-danger">*</span>
+                            </label>
+                            <div class="row g-2">
+                                {% for lvl in levels %}
+                                <div class="col-md-4">
+                                    <div class="form-check p-3 border rounded-3 bg-light">
+                                        <input class="form-check-input" 
+                                               type="radio" 
+                                               name="programming_level" 
+                                               id="level_{{ lvl }}" 
+                                               value="{{ lvl }}" 
+                                               {% if student and student.programming_level == lvl %}checked{% elif not student and lvl == 'Beginner' %}checked{% endif %}>
+                                        <label class="form-check-label fw-semibold text-navy-dark" for="level_{{ lvl }}">
+                                            {{ lvl }}
+                                        </label>
+                                        <p class="text-muted small mb-0 mt-1" style="font-size: 0.76rem; line-height: 1.4;">
+                                            {% if lvl == 'Beginner' %}
+                                                Basic syntax, simple conditionals, introductory loops.
+                                            {% elif lvl == 'Intermediate' %}
+                                                OOP concepts, standard libraries, basic data structures.
+                                            {% else %}
+                                                Complex algorithms, design patterns, scalable architectures.
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if errors.get('programming_level') %}
+                                <div class="text-danger small mt-1">{{ errors['programming_level'] }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Programming Languages Known -->
+                        <div class="mb-3">
+                            <label class="form-label-custom d-block mb-1">
+                                Programming Languages Currently Known:
+                            </label>
+                            <span class="text-muted small d-block mb-2">Select all languages you can write code in:</span>
+                            <div class="chip-checkbox-group">
+                                {% set known_lang_list = student.known_languages if student and student.known_languages else [] %}
+                                {% for lang in ['Python', 'Java', 'C++', 'C', 'JavaScript', 'SQL', 'TypeScript', 'Go'] %}
+                                <div class="chip-checkbox">
+                                    <input type="checkbox" 
+                                           id="lang_{{ lang }}" 
+                                           name="known_languages" 
+                                           value="{{ lang }}" 
+                                           {% if lang in known_lang_list %}checked{% endif %}>
+                                    <label class="chip-label" for="lang_{{ lang }}">
+                                        <i class="bi bi-code me-1"></i> {{ lang }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Existing Technical Skills Known -->
+                        <div class="mb-3">
+                            <label class="form-label-custom d-block mb-1">
+                                Existing Technical Skills Already Acquired:
+                            </label>
+                            <span class="text-muted small d-block mb-2">The recommendation engine avoids repeating skills you already know:</span>
+                            <div class="chip-checkbox-group">
+                                {% set known_skill_list = student.known_skills if student and student.known_skills else [] %}
+                                {% for sk in [
+                                    'Basic Data Structures (Arrays/Strings)',
+                                    'Advanced DSA (Trees/Graphs/DP)',
+                                    'Object-Oriented Programming (OOP)',
+                                    'SQL / Relational Databases',
+                                    'Web Development (HTML/CSS/JS)',
+                                    'Full Stack Web Development',
+                                    'Machine Learning & Data Science',
+                                    'Operating Systems & Networking',
+                                    'Docker & Cloud Basics',
+                                    'Git & GitHub'
+                                ] %}
+                                <div class="chip-checkbox">
+                                    <input type="checkbox" 
+                                           id="skill_{{ loop.index }}" 
+                                           name="known_skills" 
+                                           value="{{ sk }}" 
+                                           {% if sk in known_skill_list %}checked{% endif %}>
+                                    <label class="chip-label" for="skill_{{ loop.index }}">
+                                        <i class="bi bi-check2 me-1"></i> {{ sk }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: EXPECTED SALARY PACKAGE -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-navy-900 text-white rounded-circle p-1" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;">3</span>
+                            <h4 class="h5 fw-bold mb-0" style="color: var(--navy-900);">Expected Salary Package Target</h4>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            Select your career compensation tier. Higher package tiers prioritize competitive algorithms, Low-Level Design (LLD), and High-Level System Architecture.
+                        </p>
+
+                        <div class="row g-2">
+                            {% for pkg in packages %}
+                            <div class="col">
+                                <label class="package-card-option w-100">
+                                    <input type="radio" 
+                                           name="target_package" 
+                                           value="{{ pkg }}" 
+                                           {% if student and student.target_package == pkg %}checked{% elif not student and pkg == '8 LPA' %}checked{% endif %}>
+                                    <div class="package-box">
+                                        <div class="package-amount">{{ pkg }}</div>
+                                        <div class="text-muted small mt-1" style="font-size: 0.72rem; line-height: 1.3;">
+                                            {% if pkg == '4 LPA' %}Mass Hiring / Core
+                                            {% elif pkg == '6 LPA' %}Mid-Tier Software
+                                            {% elif pkg == '8 LPA' %}Product &amp; Fast-Track
+                                            {% elif pkg == '10 LPA' %}Tier-1 Tech Dev
+                                            {% else %}Elite Unicorn / MNC{% endif %}
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if errors.get('target_package') %}
+                            <div class="text-danger small mt-2">{{ errors['target_package'] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="pt-3 border-top text-center">
+                        <button type="submit" class="btn-navy-primary btn-lg w-100 shadow" id="generateBtn">
+                            <i class="bi bi-lightning-charge-fill me-2 text-warning"></i>
+                            Generate My Learning Path
+                        </button>
+                        <p class="text-muted small mt-2 mb-0">
+                            Our rule-driven engine instantly analyzes your academic standing and builds your custom syllabus.
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

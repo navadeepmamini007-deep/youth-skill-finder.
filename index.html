@@ -1,0 +1,352 @@
+{% extends 'base.html' %}
+
+{% block title %}Youth Skill Development and Internship Finder | Learn &amp; Apply{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-pill">
+                    <i class="bi bi-stars text-info"></i> Career Acceleration &amp; Placement Platform
+                </div>
+                <h1 class="hero-title">
+                    Learn the Right Skills.<br>
+                    Discover the Right Opportunities.<br>
+                    <span style="color: #38BDF8;">Build Your Future.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A centralized, rule-driven platform designed to help engineering and technology students identify the exact technical competencies for their target package and apply directly to verified internships.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('profile') }}" class="btn-blue-accent text-decoration-none shadow">
+                        <i class="bi bi-mortarboard-fill"></i> Generate My Learning Path
+                    </a>
+                    <a href="{{ url_for('internships') }}" class="btn btn-outline-light px-4 py-2 fw-semibold rounded-3 text-decoration-none d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-search"></i> Browse Internships
+                    </a>
+                </div>
+
+                <!-- Guidance Disclaimer -->
+                <div class="d-flex align-items-center gap-2 text-slate-400 small">
+                    <i class="bi bi-info-circle text-info"></i>
+                    <span><strong>Note:</strong> Expected salary packages are learning-guidance inputs, not guaranteed salary outcomes.</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <!-- Live Stats Banner -->
+                <div class="hero-stats-bar">
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="hero-stat-item p-2">
+                                <h3>{{ metrics.total }}+</h3>
+                                <p>Active Internships</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-stat-item p-2">
+                                <h3>{{ metrics.government }}+</h3>
+                                <p>Govt Schemes</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-stat-item p-2">
+                                <h3>5</h3>
+                                <p>Package Tiers (4-15 LPA)</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-stat-item p-2">
+                                <h3>100%</h3>
+                                <p>Verified Tutorials</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE TWO CORE MODULES SPOTLIGHT -->
+<section class="py-5" style="background: #F8FAFC;">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-badge">Focused Architecture</span>
+            <h2 class="section-heading">Two Powerful Modules. One Unified Platform.</h2>
+            <p class="section-subtext">
+                Everything you need to master your target compensation bracket and secure legitimate industry and government internships.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- MODULE 1 CARD -->
+            <div class="col-lg-6">
+                <div class="module-spotlight-card">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="module-icon-wrapper icon-blue">
+                                <i class="bi bi-journal-code"></i>
+                            </div>
+                            <span class="module-badge badge-module1">
+                                <i class="bi bi-1-circle-fill"></i> Module 1
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold mb-2" style="color: var(--navy-900);">Package-Based Skill &amp; Course Finder</h3>
+                        <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing: 0.05em; font-size: 0.76rem;">
+                            "What skills and courses should I learn for my target package?"
+                        </p>
+                        <p class="text-slate-600 mb-4" style="line-height: 1.6;">
+                            Tell us your academic branch, current semester, CGPA, and existing programming knowledge. Our rule-driven engine crafts a prioritized roadmap with verified YouTube playlists and SWAYAM courses calibrated to your target package (4, 6, 8, 10, or 15 LPA).
+                        </p>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-primary"></i>
+                                    <span class="small fw-semibold text-slate-700">Branch &amp; CGPA Adaptive</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-primary"></i>
+                                    <span class="small fw-semibold text-slate-700">No Redundant Topics</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-primary"></i>
+                                    <span class="small fw-semibold text-slate-700">Genuine YouTube Tutorials</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-primary"></i>
+                                    <span class="small fw-semibold text-slate-700">SWAYAM &amp; NPTEL Links</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-3 border-top">
+                        <a href="{{ url_for('profile') }}" class="btn-navy-primary w-100 text-decoration-none">
+                            <span>Open Skill &amp; Course Finder</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 2 CARD -->
+            <div class="col-lg-6">
+                <div class="module-spotlight-card">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="module-icon-wrapper icon-teal">
+                                <i class="bi bi-buildings"></i>
+                            </div>
+                            <span class="module-badge badge-module2">
+                                <i class="bi bi-2-circle-fill"></i> Module 2
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold mb-2" style="color: var(--navy-900);">Centralized Internship Directory</h3>
+                        <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing: 0.05em; font-size: 0.76rem;">
+                            "Where can I find and apply for internships?"
+                        </p>
+                        <p class="text-slate-600 mb-4" style="line-height: 1.6;">
+                            Discover active internships across Private Tech Companies, high-growth Startups, and Official Government initiatives like the AICTE National Internship Portal, NITI Aayog, NIC, and ISRO. Filter by domain, location, work mode, and eligibility.
+                        </p>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-emerald-600"></i>
+                                    <span class="small fw-semibold text-slate-700">AICTE &amp; NITI Aayog Schemes</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-emerald-600"></i>
+                                    <span class="small fw-semibold text-slate-700">Direct Official Portal Links</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-emerald-600"></i>
+                                    <span class="small fw-semibold text-slate-700">Remote &amp; Hybrid Filter</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 p-2 rounded-2 bg-light">
+                                    <i class="bi bi-check2-circle text-emerald-600"></i>
+                                    <span class="small fw-semibold text-slate-700">Verified vs Sample Transparency</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-3 border-top">
+                        <a href="{{ url_for('internships') }}" class="btn-blue-accent w-100 text-decoration-none">
+                            <span>Explore Internship Directory</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-badge">Streamlined Process</span>
+            <h2 class="section-heading">How The Platform Works</h2>
+            <p class="section-subtext">
+                From academic self-assessment to industry application in three transparent steps.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number-circle">1</div>
+                    <h4 class="h5 fw-bold mb-2" style="color: var(--navy-900);">Input Academic Profile</h4>
+                    <p class="text-slate-600 small mb-0" style="line-height: 1.6;">
+                        Provide your branch (AIML, CSE, ECE, DS), current semester, CGPA, programming languages, and choose your target compensation tier (4 to 15 LPA).
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number-circle">2</div>
+                    <h4 class="h5 fw-bold mb-2" style="color: var(--navy-900);">Receive Personalized Path</h4>
+                    <p class="text-slate-600 small mb-0" style="line-height: 1.6;">
+                        Our rule-driven engine evaluates your knowledge gaps, bypasses skills you already know, and delivers prioritized topics with verified educational video playlists.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number-circle">3</div>
+                    <h4 class="h5 fw-bold mb-2" style="color: var(--navy-900);">Apply Directly To Internships</h4>
+                    <p class="text-slate-600 small mb-0" style="line-height: 1.6;">
+                        Search private tech vacancies and official government internship portals, review prerequisites, and click "Apply Now" to launch the original host portal directly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STUDENT BENEFITS SECTION -->
+<section class="py-5" style="background: #F8FAFC;">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-badge">Student-First Value</span>
+            <h2 class="section-heading">Designed For Placement Success</h2>
+            <p class="section-subtext">
+                Every component was built to give college students a clear, transparent roadmap without marketing fluff or paywalls.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Package-Calibrated Depth</h5>
+                    <p class="text-slate-600 small mb-0">
+                        Stop guessing what recruiters test. A 15 LPA target demands System Design and concurrency, while 4–6 LPA prioritizes solid DSA and logical reasoning.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-youtube text-danger"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Verified YouTube Playlists</h5>
+                    <p class="text-slate-600 small mb-0">
+                        Zero broken or fabricated links. Hand-mapped to reputable community educators like freeCodeCamp, Striver, Abdul Bari, and Krish Naik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-shield-check text-emerald-600"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Government Portal Access</h5>
+                    <p class="text-slate-600 small mb-0">
+                        Direct routing to legitimate public sector initiatives including the AICTE National Internship Portal, NITI Aayog, NIC, and ISRO.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-sliders"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Deduplicated Learning Flow</h5>
+                    <p class="text-slate-600 small mb-0">
+                        Already know Java or SQL? The engine skips introductory syntax and automatically elevates you to advanced algorithms or system architecture.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Zero Intermediary Fees</h5>
+                    <p class="text-slate-600 small mb-0">
+                        No middleman registration walls. Every "Apply Now" button launches the original employer or government portal directly in a new tab.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="custom-card p-4 h-100">
+                    <div class="text-primary fs-3 mb-3">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="color: var(--navy-900);">Fluid SaaS Responsiveness</h5>
+                    <p class="text-slate-600 small mb-0">
+                        Review your roadmap and explore opportunities seamlessly across smartphones, tablets, and high-resolution desktop screens.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM CTA BANNER -->
+<section class="py-5" style="background: var(--navy-950); color: #FFFFFF;">
+    <div class="container text-center py-4">
+        <h2 class="fw-bold mb-3 text-white">Take Charge Of Your Career Preparation Today</h2>
+        <p class="text-slate-400 mx-auto mb-4" style="max-width: 580px;">
+            Input your profile details in 60 seconds and instantly unlock your personalized learning path and curated internship listings.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('profile') }}" class="btn-blue-accent text-decoration-none">
+                <i class="bi bi-mortarboard-fill"></i> Start Learning Path
+            </a>
+            <a href="{{ url_for('internships') }}" class="btn btn-outline-light px-4 py-2 fw-semibold rounded-3 text-decoration-none">
+                <i class="bi bi-briefcase"></i> View Internships
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
